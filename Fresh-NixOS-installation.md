@@ -1,6 +1,6 @@
-This page covers the installation of instantOS tools on a fresh install of NixOS.
+This page covers the installation of NixOs with instantOS tools.
 
-# Primer on installing NixOS
+# Primer on installing NixOS with instantOS environment
 
 The procedure to install NixOS varies and there are many special cases, depending on the target system (e.g. you can create VM images or your very own install medium, you can deploy packages directly to an existing system and/or use NixOps as an orchestrator, a.s.o.).
 We're are covering a simple, very quick way here, and leave the special cases to the experts.
@@ -8,6 +8,7 @@ We're are covering a simple, very quick way here, and leave the special cases to
 # Summary:
 
 ```
+# After booting from the installation medium:
 sudo -s                                    # work as root
 ping -c2 nixos.org                         # check connectivity
 cat /proc/partitions; ls -al /dev/disk/*   # figure out which disk to install to
@@ -35,6 +36,7 @@ reboot                                    # remember removing install medium
 
 # On the new system:
 curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/xinitrc > ~/.xinitrc
+vi ~/.xinitrc
 start x
 ```
 # Detailed Steps
@@ -103,7 +105,7 @@ Here is a quick rundown on what to do:
     ```
   4. Edit `configuration.nix` according to comments and customize it to your liking
 
-## Install NixOS
+## Copy NixOS files
 
 You should now be good to run 
 
@@ -111,12 +113,18 @@ You should now be good to run
 # nixos-install
 ```
 
-This will download and build all the packages you need. On a typical modern system, the process will take about 10-15 minutes. The time depends on your hardware, internet connection and how extensive your configuration is.
+This will download and/or build all the packages you need and put then in their place on the new system. For a typical modern system, the process will take about 10-15 minutes. The time depends on your hardware, internet connection and how extensive your configuration is.
 
 After the process has completed, eject the installation medium and reboot.
 
 You should have see a basic terminal login prompt.
 
-## Configure instantWM
+## Configure X
 
 To be continued. This will have it's own page.
+
+```
+curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/xinitrc > ~/.xinitrc
+vi ~/.xinitrc
+start x
+```
