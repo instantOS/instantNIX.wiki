@@ -33,11 +33,6 @@ curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/configu
 vi configuration.nix                      # edit according to comments and preferences
 nixos-install
 reboot                                    # remember removing install medium
-
-# On the new system:
-curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/xinitrc > ~/.xinitrc
-vi ~/.xinitrc
-start x
 ```
 # Detailed Steps
 
@@ -45,7 +40,7 @@ start x
 
 The latest minimal ISO is available here:
 
- - https://channels.nixos.org/nixos-20.03/latest-nixos-minimal-x86_64-linux.iso [SHA256](https://channels.nixos.org/nixos-20.03/latest-nixos-minimal-x86_64-linux.iso.sha256)
+ - https://channels.nixos.org/nixos-20.09/latest-nixos-minimal-x86_64-linux.iso [SHA256](https://channels.nixos.org/nixos-20.09/latest-nixos-minimal-x86_64-linux.iso.sha256)
 
 Download and then boot from it on your target system. Make sure your system boots in EFI modes, as we're covering EFI installation here, only.
 
@@ -59,19 +54,19 @@ $ ping -c2 nixos.org
 2 packets transmitted, 2 received, 0% packet loss
 ```
 
-We are creating a boot partition and one additional partition for the system here, forgoing swap space and any other fancyness, such as disk-encryption and/or ZFS. Form here on out, we are assuming that you're working as root, i.e. have run `sudo -s` or a similar command.
+We are creating a boot partition and one additional partition for the system here, forgoing swap space and any other fanciness, such as disk-encryption and/or ZFS. Form here on out, we are assuming that you're working as root, i.e. have run `sudo -s` or a similar command.
 
 First, you will have to find out what disk to install to. 
 Take a look around your disks and partitions with:
 
 ```
 # cat /proc/partitions
-# ls -al /dev/disk/*
+# ls -al /dev/disk/by-id /dev/disk/by-label
 ```
 
 We assume, you are installing to `/dev/sda` from here on out.
 
-**Danger! The following commands will lead to data-loss and a broken system is used on the wrong disk!**
+**Danger! The following commands **will** lead to data-loss and a broken system if used on the wrong disk!**
 
 ```
 # parted --script /dev/sda -- \
@@ -96,12 +91,12 @@ Here is a quick rundown on what to do:
      ```
      # nixos-generate-config --root /mnt/
      ```
-    Make sure everything is correc in `/mnt/etc/nixos/hardware-configuration.nix`
+    Make sure everything is correct in `/mnt/etc/nixos/hardware-configuration.nix`
  2. Install curl by running `nix-env -i curl`
  3. Download the configuration template for **instantNIX**:
     ```
     # cd /mnt/etc/nixos
-    # curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/configuration.nix > configuration.nix
+    # curl https://raw.githubusercontent.com/instantOS/instantNIX/dev/utils/configuration.nix > configuration.nix
     ```
   4. Edit `configuration.nix` according to comments and customize it to your liking
 
@@ -117,14 +112,4 @@ This will download and/or build all the packages you need and put then in their 
 
 After the process has completed, eject the installation medium and reboot.
 
-You should have see a basic terminal login prompt.
-
-## Configure X
-
-To be continued. This will have it's own page.
-
-```
-curl https://raw.githubusercontent.com/instantOS/instantNIX/master/utils/xinitrc > ~/.xinitrc
-vi ~/.xinitrc
-start x
-```
+You should have see a basic login prompt (lightdm).
