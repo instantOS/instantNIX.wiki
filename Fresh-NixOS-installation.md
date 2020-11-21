@@ -5,6 +5,8 @@ This page covers the installation of NixOs with instantOS tools.
 The procedure to install NixOS varies and there are many special cases, depending on the target system (e.g. you can create VM images or your very own install medium, you can deploy packages directly to an existing system and/or use NixOps as an orchestrator, a.s.o.).
 We're are covering a simple, very quick way here, and leave the special cases to the experts.
 
+If you need help or have suggestions, the quickest point of contact is the [instantOS Discord server](https://discord.gg/k98kJGPy).
+
 # Summary:
 
 ```
@@ -54,7 +56,7 @@ $ ping -c2 nixos.org
 2 packets transmitted, 2 received, 0% packet loss
 ```
 
-We are creating a boot partition and one additional partition for the system here, forgoing swap space and any other fanciness, such as disk-encryption and/or ZFS. Form here on out, we are assuming that you're working as root, i.e. have run `sudo -s` or a similar command.
+We are creating a boot partition and one additional partition for the system here, forgoing swap space and any other fanciness, such as disk-encryption and/or ZFS (if you want all three, look at [confus' install script](https://github.com/con-f-use/yadmdotfiles/blob/master/devel/nix/install_nixos.sh)). Form here on out, we are assuming that you're working as root, i.e. have run `sudo -s` or a similar command.
 
 First, you will have to find out what disk to install to. 
 Take a look around your disks and partitions with:
