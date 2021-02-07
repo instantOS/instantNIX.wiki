@@ -1,5 +1,20 @@
 # Install instantNIX from scratch on a Raspberry Pi 4 Model B
 
+## Ingredients
+
+You will need the following items:
+
+* Micro SD-Card (though the installation clocked in at <6GB we recommend 16GB for a useful system with some space left to play with)
+* Raspberry Pi 4 Model B
+* Way for the Pi to connect to the internet
+* Way to power your Pi (an USB-C charger is fine)
+* Display
+* Way to connect your Pi to said display (for most this will be a HDMI to Micro HDMI cable)
+* USB keyboard
+* Either a separate internet connected computer with a Micro SD-Card reader or an alternative boot device for the Pi
+
+# Steps
+
 **Note:** *The Pi 4B, as of writing, is not yet officially supported by NixOS. This means this guide might be outdated by the time you read this and you should use the official image. It also means that some of the contents of `raspi4.nix` could be outdated and wrong.*
 
 1. Download the latest Raspberry Pi 4 B image
