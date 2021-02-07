@@ -31,6 +31,8 @@
    sudo nano /etc/configuration.nix             # edit the new configuration
    ```
    You should edit at least the user part (authorized ssh public keys, password hash) of the new configuration.
+   To generate a new password hash, run `nix-env -i mkpasswd && mkpasswd -m sha-512`. 
+   The result can be pasted in the `hashedPassword` section.
 7. Switch to the new configuration with `sudo nixos-rebuild switch`. You should now be able to reboot into instantNIX.
 
 # Screen Shots (Literally)
