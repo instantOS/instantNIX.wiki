@@ -3,6 +3,7 @@ Welcome to the [instantNIX](https://github.com/instantOS/instantnix) wiki! We ha
 # Installation
 
  - [Fresh Nixos Installation](https://github.com/instantOS/instantNIX/wiki/Fresh-NixOS-installation)
- - [Installation with Nix on your favourite Distribution](https://github.com/instantOS/instantnix/wiki) (Work in Progress)
+ - [instantNIX on a Raspberry Pi 4B](https://github.com/instantOS/instantNIX/wiki/instantNIX-on-a-Raspberry-Pi-4B)
+ - [Installation with Nix on your favorite Distribution](https://github.com/instantOS/instantnix/wiki) (Work in Progress)
  - [Configuring instantWM for use with X](https://github.com/instantOS/instantnix/wiki)  (Work in Progress)
  - [Installation for instantNIX Developers](https://github.com/instantOS/instantnix/wiki)  (Work in Progress)
