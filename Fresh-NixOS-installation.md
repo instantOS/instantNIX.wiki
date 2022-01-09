@@ -2,8 +2,10 @@ This page covers the installation of NixOs with instantOS tools.
 
 # Primer on installing NixOS with instantOS environment
 
-The procedure to install NixOS varies and there are many special cases, depending on the target system (e.g. you can create VM images or your very own install medium, you can deploy packages directly to an existing system and/or use NixOps as an orchestrator, a.s.o.).
-We're are covering a simple, very quick way here, and leave the special cases to the experts.
+The [procedure to install NixOS](https://nixos.org/manual/nixos/stable/#sec-installation) varies and there are many special cases, depending on the target system (e.g. you can create VM images or your very own install medium, you can deploy packages directly to an existing system and/or use NixOps as an orchestrator, a.s.o.).
+We're are covering a simple, very quick way here.
+Most notably this guide assumes, NixOS will be the only operating system and can delete everything on disk.
+For special cases, please refer to the [NixOS manual](https://nixos.org/manual/nixos/stable/#sec-installation).
 
 If you need help or have suggestions, the quickest point of contact is the [instantOS Discord server](https://discord.gg/k98kJGPy).
 
